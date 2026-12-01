@@ -80,7 +80,7 @@ h1 { font: 600 28px/1.1 var(--f-display); letter-spacing: .01em; margin: 0; text
 @media (max-width: 860px) { .main { grid-template-columns: minmax(0, 1fr); } }
 .stage { background: var(--stage); border-radius: 14px; padding: 12px; display: grid; justify-items: center; gap: 10px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
 @media (max-width: 860px) { .stage { position: static; } }
-canvas#radio { display: block; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none; cursor: pointer; max-width: 100%; outline: none; border-radius: 6px; }
+canvas#radio { display: block; image-rendering: auto; touch-action: none; cursor: pointer; max-width: 100%; outline: none; border-radius: 6px; }
 canvas#radio:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
 .loading { color: #96a0ab; font: 13px var(--f-mono); padding: 40px 20px; }
 .side { display: grid; gap: 14px; min-width: 0; }

@@ -400,7 +400,7 @@ fn groups_change_values() {
     assert_eq!(t.app.settings().theme, 0);
     menu0(&mut t, &[4, 5]);
     assert_eq!(t.app.screen(), Screen::Group(Group { g: 4, sub: 0, row: 4 }), "greyed: not opened");
-    assert_eq!(toast_head(&t), "Weather alerts");
+    assert_eq!(toast_head(&t), crate::t_runtime("Weather alerts"));
     t.app.set.region = 2; // Canada
     t.tap(Key::Digit(5));
     assert_eq!(t.app.screen(), Screen::Group(Group { g: 4, sub: 5, row: 0 }));

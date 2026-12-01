@@ -152,7 +152,7 @@ fn help_digits_are_the_shortcut_table() {
 #[test]
 fn hash_is_the_quick_help() {
     let mut t = T::new();
-    assert_eq!(t.app.screen().hints(&t.app).as_slice()[0], ("Hold ABC", "Edit"));
+    assert_eq!(t.app.screen().hints(&t.app).as_slice()[0], ("Hold ABC", "编辑"));
     t.tap(Key::Hash);
     assert_eq!(page(&t), Page::Help(Help::Digits), "the holds first");
     for p in [Help::HomeKeys, Help::SideKeys, Help::MenuNos, Help::Manual, Help::Digits] {

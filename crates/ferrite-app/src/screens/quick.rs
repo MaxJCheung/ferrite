@@ -135,7 +135,7 @@ impl View for Quick {
             let v = row_value(app, item);
             let r = Row {
                 num: Some(((i + 1) % 10) as u8),
-                name: item.name().as_bytes(),
+                name: crate::t_runtime(item.name()).as_bytes(),
                 value: v.as_bytes(),
                 dot: !app.is_default(item),
                 selected: i as u8 == row,

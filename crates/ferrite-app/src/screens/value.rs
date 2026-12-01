@@ -174,8 +174,9 @@ impl View for Value {
                 if let Some(i) = qi {
                     let _ = uwrite!(h, "{} ", (i + 1) % 10);
                 }
-                h.push(item.name().as_bytes());
-                let hw = w::field(b, 14, 120, BOX_Y + 6, BOX_Y + 24, BOX_Y + 19, h.as_bytes(), const { &w::st(&UI_12B, TEXT, BG, Align::Left) });
+                h.push(crate::t_runtime(item.name()).as_bytes());
+                let f = if h.as_bytes().iter().any(|&b| b >= 0x80) { &UI_12_ZH } else { &UI_12B };
+                let hw = w::field(b, 14, 120, BOX_Y + 6, BOX_Y + 24, BOX_Y + 19, h.as_bytes(), &w::st(f, TEXT, BG, Align::Left));
                 // "default " goes when the whole doesn't fit beside the name ("5 Offset" with "default Simplex ·
                 // channel" was 175 px in 148): the value and whose still read as the default there
                 let d = def.as_bytes();
@@ -237,7 +238,7 @@ impl View for Value {
             app.item_text(it, true, &mut val);
             let r = Row {
                 num: Some(((i + 1) % 10) as u8),
-                name: it.name().as_bytes(),
+                name: crate::t_runtime(it.name()).as_bytes(),
                 value: val.as_bytes(),
                 dot: !app.is_default(it),
                 selected: false,

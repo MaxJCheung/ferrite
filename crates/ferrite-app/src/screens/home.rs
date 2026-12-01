@@ -671,39 +671,39 @@ impl View for Home {
 
     fn hints(self, app: &App) -> Hints {
         if app.locked() {
-            return Hints::new(&[("#", "Hold: unlock")]);
+            return Hints::new(&[("#", t!("Hold: unlock"))]);
         }
-        let group = if app.slots[app.active as usize].on_channel() { "Zone" } else { "Band" };
+        let group = if app.slots[app.active as usize].on_channel() { t!("Zone") } else { t!("Band") };
         // MODE-5.1: in single + scope # is the strip's pause and says which way it goes
         let mid = if app.strip_pausable() && !(app.strip_paused && app.watched_rx()) {
-            ("#", if app.strip_paused { "Scope" } else { "Pause" })
+            ("#", if app.strip_paused { t!("Scope") } else { t!("Pause") })
         } else if app.watched_rx() {
-            ("#", "Pause")
+            ("#", t!("Pause"))
         } else {
-            ("OK", "Quick")
+            ("OK", t!("Quick"))
         };
         if app.aprs_slot(app.active) {
             // APRS-17 (decision 181): OK leads to the heard list, or with beacons alone to Beacon now; # pauses
             // watch while a watched slot is receiving (WATCH-6), else hold MENU is the APRS page.
             let ok = match app.aprs_holder() {
-                Some(crate::aprs::Holder::Beacon) => ("OK", "Send"),
-                Some(crate::aprs::Holder::Pager) => ("OK", "Pages"), // DEC-21
-                _ => ("OK", "Heard"),
+                Some(crate::aprs::Holder::Beacon) => ("OK", t!("Send")),
+                Some(crate::aprs::Holder::Pager) => ("OK", t!("Pages")), // DEC-21
+                _ => ("OK", t!("Heard")),
             };
             let third = if app.watched_rx() {
-                ("#", "Pause")
+                ("#", t!("Pause"))
             } else if app.pager_on() {
-                ("Hold MENU", "Pager")
+                ("Hold MENU", t!("Pager"))
             } else {
                 ("Hold MENU", "APRS")
             };
-            return Hints::new(&[("ABC", "Next"), ok, third]); // the key as it is marked
+            return Hints::new(&[("ABC", t!("Next")), ok, third]); // the key as it is marked
         }
         let a = app.active;
-        let group = if app.bcast_slot() == Some(a) && !app.slots[a as usize].on_channel() { "Seek" } else { group }; // BCR-25
+        let group = if app.bcast_slot() == Some(a) && !app.slots[a as usize].on_channel() { t!("Seek") } else { group }; // BCR-25
         // HOME-10.1: hold ABC (the SLOT key, as marked), the slot's settings (EDIT-1, EDIT-2), where a tap's A·B·C
         // told nothing new
-        Hints::new(&[("Hold ABC", "Edit"), mid, (ARROWS_LR, group)])
+        Hints::new(&[("Hold ABC", t!("Edit")), mid, (ARROWS_LR, group)])
     }
 }
 
@@ -890,7 +890,7 @@ fn off_card(app: &mut App, lcd: &mut canvas::Band, cx: &Cx<impl ChannelStore>, s
         let (font, base, hint) = if big { (&NAME_26, y + 70, y + 96) } else { (&NAME_22, y + 45, y + 60) };
         let top = base - font.ascent as i32;
         w::field(lcd, 14, 212, top, top + font.line_h as i32, base, b"OFF", &w::st(font, DIM, BG, Align::Center));
-        w::field(lcd, 14, 212, hint - 13, hint + 4, hint, b"* turns it back on", const { &w::st(&UI_12, SUB, BG, Align::Center) });
+        w::field(lcd, 14, 212, hint - 13, hint + 4, hint, t!("* turns it back on").as_bytes(), &w::st(w::ui_font_for(t!("* turns it back on")), SUB, BG, Align::Center));
         app.drawn.hash[R_HEAD + p] = 0;
         app.drawn.meter[p] = None;
     }
@@ -915,11 +915,13 @@ fn off_card(app: &mut App, lcd: &mut canvas::Band, cx: &Cx<impl ChannelStore>, s
         lcd.fill(14, hy + 1, 14, 14, BG);
         lcd.frame_r(14, hy + 1, 13, 13, 1, DIM);
         lcd.text4_rows(17, hy + 12, &[b'A' + s], &UI_12B, DIM, BG, hy + 2, hy + 13);
-        let ow = text4_width(b"Off", &UI_12);
+        let off = t!("Off");
+        let off_font = w::ui_font_for(off);
+        let ow = text4_width(off.as_bytes(), off_font);
         let hw = 226 - ow - 8 - 34;
         lcd.fill(28, hy, 6, 17, BG);
         w::field(lcd, 34, hw, hy, hy + 17, hb, w::fit(head.as_bytes(), &UI_12, hw), const { &w::st(&UI_12, DIM, BG, Align::Left) });
-        w::field(lcd, 34 + hw, ow + 8, hy, hy + 17, hb, b"Off", const { &w::st(&UI_12, SUB, BG, Align::Right) });
+        w::field(lcd, 34 + hw, ow + 8, hy, hy + 17, hb, off.as_bytes(), &w::st(off_font, SUB, BG, Align::Right));
     }
 }
 
@@ -1046,8 +1048,10 @@ fn draw_card(app: &mut App, lcd: &mut canvas::Band, cx: &Cx<impl ChannelStore>, 
                     w::tag(lcd, 226, y + 7, state.as_bytes(), sc, SURFACE);
                     194
                 } else if state != "idle" {
-                    w::field(lcd, sx, 226 - sx, y + 7, y + 24, y + 20, state.as_bytes(), &w::st(&UI_12, sc, SURFACE, Align::Right));
-                    226 - text4_width(state.as_bytes(), &UI_12) - 8
+                    let sd = crate::t_runtime(state);
+                    let sf = if sd.bytes().any(|b| b >= 0x80) { &UI_12_ZH } else { &UI_12 };
+                    w::field(lcd, sx, 226 - sx, y + 7, y + 24, y + 20, sd.as_bytes(), &w::st(sf, sc, SURFACE, Align::Right));
+                    226 - text4_width(sd.as_bytes(), sf) - 8
                 } else {
                     226
                 };
@@ -1148,7 +1152,7 @@ fn draw_card(app: &mut App, lcd: &mut canvas::Band, cx: &Cx<impl ChannelStore>, 
         // Left: the name (channel) or the frequency; right: the frequency small (channel) or the scan's hits.
         let mut right = Buf::<16>::new();
         if lv.scanning {
-            let _ = uwrite!(right, "{} hits", lv.hits);
+            let _ = uwrite!(right, "{} {}", lv.hits, t!("hits"));
         } else if !name.is_empty() {
             right.set(w::freq3(fl).as_bytes());
         }
@@ -1167,12 +1171,12 @@ fn draw_card(app: &mut App, lcd: &mut canvas::Band, cx: &Cx<impl ChannelStore>, 
                     w::field(lcd, 15, 150, y + 25, y + 49, y + 44, w::fit(nb, font, 150), &w::st(font, TEXT, SURFACE, Align::Left));
                 }
                 if clear {
-                    w::field(lcd, x, 226 - x, y + 29, y + 47, y + 45, right.as_bytes(), &w::st(&UI_12, c, SURFACE, Align::Right));
+                    w::field(lcd, x, 226 - x, y + 29, y + 47, y + 45, right.as_bytes(), &w::st(w::ui_font_for_bytes(right.as_bytes()), c, SURFACE, Align::Right));
                 }
             });
         }
         if info && freq != Some(true) {
-            w::field(lcd, x, 226 - x, y + 29, y + 47, y + 45, right.as_bytes(), &w::st(&UI_12, c, SURFACE, Align::Right));
+            w::field(lcd, x, 226 - x, y + 29, y + 47, y + 45, right.as_bytes(), &w::st(w::ui_font_for_bytes(right.as_bytes()), c, SURFACE, Align::Right));
         }
         // The value line: the scan's mode and last hit, or mode, tone and shift in fixed columns (HOME-4), so a
         // value coming or going never moves the others.
@@ -1182,7 +1186,8 @@ fn draw_card(app: &mut App, lcd: &mut canvas::Band, cx: &Cx<impl ChannelStore>, 
             c.set(slot::MODES[cfg.mode as usize % slot::MODES.len()].as_bytes());
             if lv.hits > 0 && lv.last_hit != f {
                 let mut b = Buf::<16>::new();
-                b.set(b"last ");
+                b.set(t!("last").as_bytes());
+                b.push(b" ");
                 let hn = app.hit_name(s, live, cx.store); // HOME-4.1: a channel scan's hit by name
                 if hn.is_empty() {
                     b.push(w::freq3(lv.last_hit).as_bytes());
@@ -1202,7 +1207,8 @@ fn draw_card(app: &mut App, lcd: &mut canvas::Band, cx: &Cx<impl ChannelStore>, 
                 let xs: [(i32, i32); 3] = if lv.scanning { [(15, 36), (51, 175), (226, 0)] } else { [(15, 36), (51, 56), (107, 119)] };
                 for (c, (x, wd)) in cols.iter().zip(xs) {
                     if wd > 0 && !c.is_empty() {
-                        w::field(b, x, wd, y + 51, y + 65, y + 61, c.as_bytes(), const { &w::st(&UI_12, SUB, SURFACE, Align::Left) });
+                        let cf = w::ui_font_for_bytes(c.as_bytes());
+                        w::field(b, x, wd, y + 51, y + 65, y + 61, c.as_bytes(), &w::st(cf, SUB, SURFACE, Align::Left));
                     }
                 }
             });
@@ -1326,8 +1332,15 @@ fn compact_state<'a>(state: &'a str, clr: &'a Buf<16>, sc: u16, cc: u16) -> (&'a
     if state == "RX muted" {
         return (b"RX", GREEN, &UI_12B);
     }
-    let f = if matches!(state, "RX" | "TX") { &UI_12B } else { &UI_12 };
-    if state == "idle" && !clr.is_empty() { (clr.as_bytes(), cc, f) } else { (state.as_bytes(), sc, f) }
+    let zh = crate::t_runtime(state);
+    let f = if matches!(state, "RX" | "TX") {
+        &UI_12B
+    } else if zh.bytes().any(|b| b >= 0x80) {
+        &UI_12_ZH
+    } else {
+        &UI_12
+    };
+    if state == "idle" && !clr.is_empty() { (clr.as_bytes(), cc, f) } else { (zh.as_bytes(), sc, f) }
 }
 
 /// How wide the header's right side draws (HOME-4.3): the state (a tag on the large card for RX, MON, FM; idle shows
@@ -1346,7 +1359,11 @@ pub(crate) fn head_right_w(big: bool, state: &str, clr: &Buf<16>) -> i32 {
         "RX muted" => beside(32 + muted - 8), // HOME-15.3: the RX tag and "Muted" left of it
         "RX" | "TX" | "MON" | "WFM" => (text4_width(state.as_bytes(), &UI_12B) + 10).max(if cw > 0 { 32 + cw } else { 0 }),
         "idle" => cw,
-        _ => beside(text4_width(state.as_bytes(), &UI_12)),
+        _ => {
+            let sd = crate::t_runtime(state);
+            let sf = if sd.bytes().any(|b| b >= 0x80) { &UI_12_ZH } else { &UI_12 };
+            beside(text4_width(sd.as_bytes(), sf))
+        }
     }
 }
 

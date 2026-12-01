@@ -95,14 +95,14 @@ fn scanning_small_card() {
     let f = t.app.slot(1).freq();
     t.live.slots[1] = ferrite_core::msg::SlotLive { freq: f, scanning: true, hits: 3, last_hit: mhz(146) + 52_000, ..Default::default() };
     t.wait(100);
-    t.shows("3 hits");
-    t.shows("last 146.520");
+    t.shows(&std::format!("3 {}", crate::t_runtime("hits")));
+    t.shows(&std::format!("{} 146.520", crate::t_runtime("last")));
     let card = |t: &T| t.readback().into_iter().find(|l| l.starts_with("card B")).unwrap();
     assert!(card(&t).contains("lasthit=\"146.520\""), "LINK-19.4: the readback has the last hit: {}", card(&t));
     t.live.slots[1].hits = 0;
     t.wait(100);
-    t.shows("0 hits");
-    t.hides("last ");
+    t.shows(&std::format!("0 {}", crate::t_runtime("hits")));
+    t.hides(&std::format!("{} ", crate::t_runtime("last")));
     assert!(!card(&t).contains("lasthit="), "{}", card(&t));
 }
 

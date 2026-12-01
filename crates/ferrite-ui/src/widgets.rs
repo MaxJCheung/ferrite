@@ -391,6 +391,14 @@ pub fn key_label(lcd: &mut impl Panel, x: i32, baseline: i32, key: &str, label: 
 
 /// [`key_label`] in other colours: the key's, the label's and the background (Low Power Mode's amber band).
 #[allow(clippy::too_many_arguments)]
+pub fn ui_font_for(text: &str) -> &'static Font4 {
+    if text.chars().any(|c| (0x4E00..=0x9FFF).contains(&(c as u32))) { &UI_12_ZH } else { &UI_12 }
+}
+
+pub fn ui_font_for_bytes(text: &[u8]) -> &'static Font4 {
+    if text.iter().any(|&b| b >= 0x80) { &UI_12_ZH } else { &UI_12 }
+}
+
 pub fn key_label_in(lcd: &mut impl Panel, x: i32, baseline: i32, key: &str, label: &str, (kc, lc, bg): (u16, u16, u16), draw: bool) -> i32 {
     let (y0, y1) = (baseline - 13, baseline + 4);
     let mut px = x;
@@ -414,12 +422,13 @@ pub fn key_label_in(lcd: &mut impl Panel, x: i32, baseline: i32, key: &str, labe
         }
     }
     if !label.is_empty() {
+        let font = ui_font_for(label);
         if draw {
             lcd.fill(px, y0, 4, y1 - y0, bg);
             px += 4;
-            px += lcd.text4_rows(px, baseline, label.as_bytes(), &UI_12, lc, bg, y0, y1);
+            px += lcd.text4_rows(px, baseline, label.as_bytes(), font, lc, bg, y0, y1);
         } else {
-            px += 4 + text4_width(label.as_bytes(), &UI_12);
+            px += 4 + text4_width(label.as_bytes(), font);
         }
     }
     px - x
@@ -677,7 +686,13 @@ fn list_row_now(lcd: &mut impl Panel, y: i32, h: i32, r: &Row, big: bool) {
     let bg = if r.selected { BLUE } else { BG };
     let (fg, sub) = if r.selected { (BLUE_FG, BLUE_FG) } else { (if r.grey { DIM } else { TEXT }, SUB) };
     // The menus' rows (DISP-6) are in the 14 px font, names and values.
-    let nf: &Font4 = if big { &UI_14 } else { &UI_12 };
+    let cjk = r.name.iter().any(|&b| b >= 0x80);
+    let nf: &Font4 = match (big, cjk) {
+        (true, true) => &UI_14_ZH,
+        (true, false) => &UI_14,
+        (false, true) => &UI_12_ZH,
+        (false, false) => &UI_12,
+    };
     let base = if big { y + h / 2 + 6 } else { y + h / 2 + 5 };
     let nbase = base;
     let x = if let Some(n) = r.num {

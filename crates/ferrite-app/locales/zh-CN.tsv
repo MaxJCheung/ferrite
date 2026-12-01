@@ -1,0 +1,203 @@
+Hold: unlock	长按解锁
+Edit	编辑
+Quick	快捷
+Zone	区域
+Band	频段
+Pause	暂停
+Scope	示波
+Seek	搜索
+Send	发送
+Pages	页
+Heard	收听
+Pager	寻呼
+Next	下一个
+Off	关
+* turns it back on	* 恢复开启
+Watch	监听
+Resume	恢复
+Priority check	优先信道检查
+Range presets	范围预设
+Skip list	跳过列表
+Advanced	高级
+Browse	浏览
+Add repeater	添加中继
+Zones	区域
+Channel shows	信道显示
+Local zone	本地区域
+FM broadcast	FM广播
+Band scope	频带示波
+Frequency counter	频率计
+HF mode	HF模式
+Crossband repeater	跨段中继
+Tone search	哑音搜索
+Satellites	卫星
+SSTV	慢扫描电视
+ACARS	航空数据
+Event log	事件日志
+POCSAG	寻呼
+DTMF decode	DTMF解码
+Popups	提示
+Weather alerts	天气警报
+Messages	消息
+APRS mode	APRS模式
+Frequency	频率
+My station	我的电台
+Beacon	信标
+Digipeat	数字中继
+KISS port	KISS端口
+GPS	GPS
+Position	位置
+Coordinates	坐标格式
+Units	单位
+Time zone	时区
+Clock	时钟
+Waypoints	航点
+GPS off during	GPS关闭条件
+Fixed position	固定位置
+Theme	主题
+Layout	布局
+Display	显示
+Backlight	背光
+Sounds	声音
+LEDs	指示灯
+Power saving	省电
+Auto power off	自动关机
+Menu timeout	菜单超时
+Timeout	发射超时
+VOX	声控发射
+Mic gain	麦克风增益
+End tone	结束音
+DTMF	DTMF
+Callsign and ID	呼号和ID
+Busy lockout default	忙碌锁定默认
+Keys and lock	按键和锁
+Connections	连接
+PIN and lock	PIN和锁
+Region	区域
+Squelch	静噪
+SSB patch	SSB补丁
+Setup and reset	设置与重置
+About	关于
+Scan	扫描
+Channels	信道
+Tools	工具
+Decoders	解码器
+APRS	APRS
+Transmit	发射
+System	系统
+Pause time	暂停时间
+Step	步进
+Watch and scan	监听与扫描
+Channels	信道
+Tools	工具
+Decoders and alerts	解码与警报
+GPS and time	GPS与时间
+Display, sound, power	显示/声音/电源
+idle	待机
+scanning	扫描中
+paused	已暂停
+heard	已听到
+Muted	静音
+RX muted	RX静音
+Off	关闭
+off	关闭
+relay	中继
+Watch off: relay	中继关闭
+APRS on C	APRS在C
+WFM on A	WFM在A
+WFM on B	WFM在B
+WFM on C	WFM在C
+hits	命中
+last	上次
+AGC	AGC
+Advanced squelch	高级静噪
+After voice TX	语音发射后
+Alert tones	警报音
+Aliases	别名
+Ambiguity	模糊度
+Arrival tone	到达提示音
+Auto below	自动开启阈值
+Auto lock	自动锁
+Auto reply	自动回复
+Bars	柱条
+Battery Save	省电模式
+Beep volume	蜂鸣音量
+Bluetooth	蓝牙
+Boot screen	开机画面
+Brightness	亮度
+CW ID	CW ID
+Cable log	线缆日志
+Cable port	线缆端口
+Calibration	校准
+Callsign	呼号
+Capcode filter	Capcode 过滤
+Change PIN	修改 PIN
+Channel-only mode	仅信道模式
+Comment	备注
+Custom path	自定义路径
+Decode	解码
+Decode log	解码日志
+Dialer	拨号器
+Direction	方向
+Dry TX	空发射
+Extend TX	扩展发射
+FX.25 on TX	发射 FX.25
+Key beep	按键音
+Key light	按键灯
+Key test	按键测试
+Level	级别
+Link status	链路状态
+Location codes	位置代码
+Low Power Mode	低功耗模式
+MCU clock	MCU 时钟
+Memories	记忆
+Message sound	消息音
+Message volume	消息音量
+Mic-E	Mic-E
+Mode	模式
+Mute speaker	静音扬声器
+On transmit	发射时
+Open band scope	打开频带示波
+PIN lock	PIN 锁
+Path	路径
+Phase	相位
+Position source	位置来源
+Power	功率
+Power-on text	开机文字
+Radio monitor	电台监听
+Reset	重置
+Return to	返回至
+Run setup again	重新运行设置
+S-meter	S表
+SAME	SAME
+SSID	SSID
+Scan inputs	扫描输入
+Shared VHF	共享 VHF
+Shortcuts	快捷键
+Sidetone	侧音
+Sleep timer	睡眠定时
+Speed	速度
+Start delay	起始延迟
+Subtone level	哑音电平
+Sweep speed	扫描速度
+Symbol	符号
+TX delay	发射延迟
+TX level	发射电平
+Tail	尾音
+Tail removal	尾音消除
+Telemetry	遥测
+Terminal colour	终端颜色
+Text rate	文本频率
+Trigger	触发
+Wait	等待
+Wake on	唤醒方式
+Waterfall row	瀑布行
+TX power	发射功率
+Tones	哑音
+RX tone	接收哑音
+Busy lock	忙碌锁定
+Reverse	倒频
+Offset	频差
+Channel	信道
+More	更多
+

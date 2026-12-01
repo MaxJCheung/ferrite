@@ -170,7 +170,10 @@ fn fonts_are_english_only() {
         let body = block.split("];").next().unwrap();
         let body = body.split_once('=').map(|(_, b)| b).unwrap_or(body);
         for v in hex_literals(body) {
-            assert!(v < 0x2E80, "a font has code point U+{v:04X}, outside Latin and the UI's symbols");
+            assert!(
+                v < 0x2E80 || (0x4E00..=0x9FFF).contains(&v),
+                "a font has code point U+{v:04X}, outside Latin, the UI's symbols or CJK"
+            );
         }
         fonts += 1;
     }

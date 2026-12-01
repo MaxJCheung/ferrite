@@ -21,6 +21,8 @@ extern crate std;
 
 // `txt!` and `txtc!` (the text pack, build.rs): before the modules, which use them.
 include!(concat!(env!("OUT_DIR"), "/txt_macros.rs"));
+include!(concat!(env!("OUT_DIR"), "/ui_macros.rs"));
+include!(concat!(env!("OUT_DIR"), "/ui_runtime.rs"));
 
 pub mod aprs;
 pub mod aprs_card;

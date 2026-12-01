@@ -42,7 +42,8 @@ fn step(app: &App, row: u8, d: i32) -> u8 {
     if has == 1 && p == 0 { RECENT } else { (p - has) as u8 }
 }
 
-/// Advanced settings groups (MENU 0 1-9) and their help lines.
+/// Advanced settings groups (MENU 0 1-9) and their help lines. The English names are the contract for the terminal
+/// and the readback; the LCD render localizes them through `t_runtime`.
 pub(crate) const GROUPS: [(&str, crate::text::Txt); 9] = [
     ("Watch and scan", txt!("Watch, resume, priority, ranges, skips.")),
     ("Channels", txt!("Browse channels and zones, add a repeater.")),
@@ -131,7 +132,7 @@ impl View for Advanced {
         }
         for (i, (name, _)) in GROUPS.iter().enumerate() {
             let v = group_value(app, cx.store.count(), dev, i);
-            let r = Row { num: Some(i as u8 + 1), name: name.as_bytes(), value: v.as_bytes(), dot: false, selected: i as u8 == row, grey: false };
+            let r = Row { num: Some(i as u8 + 1), name: crate::t_runtime(name).as_bytes(), value: v.as_bytes(), dot: false, selected: i as u8 == row, grey: false };
             app.menu_row(lcd, i, 41 + 24 * i as i32, 24, &r);
         }
         let mut p = Buf::<16>::new();

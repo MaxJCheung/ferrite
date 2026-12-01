@@ -129,7 +129,7 @@ fn aprs_card_mode() {
     assert!(count(&fb, 34, y + 5, 80, 17, VIOLET) > 20, "the holder word in C's colour");
     // C active: OK Heard, and OK opens the APRS page on its Heard list row.
     a.c_active();
-    assert_eq!(a.hints()[1], ("OK", "Heard"));
+    assert_eq!(a.hints()[1], ("OK", "收听"));
     a.press(Key::Menu, 100);
     assert!(matches!(a.app.screen(), Screen::Options(o) if o.of == crate::screens::opts::Of::AprsCard && o.row == crate::screens::opts::APRS_ROW_HEARD));
     a.press(Key::Menu, 100);
@@ -155,7 +155,7 @@ fn aprs_card_kiss() {
     a.app.set.kiss_port = 1; // the cable
     assert_eq!(a.app.aprs_card(&a.s).unwrap().right.as_bytes(), b"Cable");
     a.c_active();
-    assert_eq!(a.hints()[1], ("OK", "Heard"));
+    assert_eq!(a.hints()[1], ("OK", "收听"));
 }
 
 /// APRS-29.1 (decision 439): timed beacons with APRS mode off give no APRS card (C is the user's slot); with APRS

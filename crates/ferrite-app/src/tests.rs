@@ -914,7 +914,7 @@ fn slot_change_leaves_no_trace() {
 /// character set (tools/mkassets.py), and a missing character would silently draw as '?'.
 #[test]
 fn fonts_have_every_character_the_ui_draws() {
-    use ferrite_ui::assets::{UI_12, UI_12B};
+    use ferrite_ui::assets::{UI_12, UI_12B, UI_12_ZH};
     let sources = [
         ("lib.rs", include_str!("lib.rs")),
         ("screens/mod.rs", include_str!("screens/mod.rs")),
@@ -959,7 +959,11 @@ fn fonts_have_every_character_the_ui_draws() {
     for (file, src) in sources {
         for s in string_literals(src) {
             for c in s.chars().filter(|c| !('\x18'..='\x1b').contains(c) && *c != '\n') {
-                assert!(UI_12.has(c) && UI_12B.has(c), "{file}: {c:?} (U+{:04X}) in {s:?} is not in the text fonts", c as u32);
+                if (0x4E00..=0x9FFF).contains(&(c as u32)) {
+                    assert!(UI_12_ZH.has(c), "{file}: {c:?} (U+{:04X}) in {s:?} is not in the Chinese UI font", c as u32);
+                } else {
+                    assert!(UI_12.has(c) && UI_12B.has(c), "{file}: {c:?} (U+{:04X}) in {s:?} is not in the text fonts", c as u32);
+                }
                 checked += 1;
             }
         }

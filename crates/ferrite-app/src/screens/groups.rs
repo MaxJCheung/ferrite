@@ -39,8 +39,15 @@ impl Entry {
         (name, value, help)
     }
 
+    /// The English name (MENU-7): the terminal, the link readback and internal logic compare on this. Localization
+    /// is applied only where the LCD is drawn ([`Entry::name_zh`]).
     pub fn name(self) -> &'static str {
         self.parts().0
+    }
+
+    /// The name as shown on the LCD, localized from [`locales/zh-CN.tsv`]; English-only surfaces call [`Entry::name`].
+    pub fn name_zh(self) -> &'static str {
+        crate::t_runtime(self.parts().0)
     }
 
     /// The value shown until the setting is wired (a list shows a summary).
@@ -1418,7 +1425,7 @@ impl Group {
     /// The knob or ◀▶: change the highlighted value, or say why it can't.
     fn turn(self, app: &mut App, d: i32) {
         let (p, pl) = self.path(self.row);
-        turn_path(app, &p[..pl], self.items()[self.row as usize].name(), d);
+        turn_path(app, &p[..pl], self.items()[self.row as usize].name_zh(), d);
     }
 
     /// Row `i` as drawn: its name, the value it shows, the changed-from-default dot and whether it is greyed
@@ -1484,7 +1491,7 @@ impl Group {
         app.new_page(lcd, Mix::new().h(&self.g).h(&self.sub).get());
         for i in 0..self.items().len() {
             let (name, v, dot, grey) = self.row(app, cx.dev, cx.store, i as u8);
-            let r = Row { num: Some(i as u8 + 1), name: name.as_bytes(), value: v.as_bytes(), dot, selected: i as u8 == self.row, grey };
+            let r = Row { num: Some(i as u8 + 1), name: crate::t_runtime(name).as_bytes(), value: v.as_bytes(), dot, selected: i as u8 == self.row, grey };
             app.menu_row(lcd, i, 23 + 25 * i as i32, 25, &r);
         }
         let (path, help) = self.help(app);
@@ -1494,7 +1501,7 @@ impl Group {
     /// OK (or its digit) on the highlighted row: its screen, its list, or (OK only) a toggle.
     fn open(self, app: &mut App, ok: bool) {
         let (p, pl) = self.path(self.row);
-        open_path(app, &p[..pl], self.items()[self.row as usize].name(), ok);
+        open_path(app, &p[..pl], self.items()[self.row as usize].name_zh(), ok);
     }
 }
 

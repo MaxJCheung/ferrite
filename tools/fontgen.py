@@ -20,9 +20,12 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 class Font:
-    def __init__(self, ttf, px, chars=None, tabular=False, latin1=False):
+    def __init__(self, ttf, px, chars=None, tabular=False, latin1=False, ss=1):
         self.ttf, self.px = ttf, px
         f = ImageFont.truetype(ttf, px, layout_engine=ImageFont.Layout.BASIC)
+        # Supersampling: rasterise at a higher resolution and downsample, so curved edges come out rounder than
+        # FreeType's native 12-14 px hinting. Only the zh fonts use it (mkassets.py passes ss).
+        fb = ImageFont.truetype(ttf, px * ss, layout_engine=ImageFont.Layout.BASIC) if ss > 1 else f
         self.ascent, self.descent = f.getmetrics()
         chars = chars or "".join(chr(c) for c in range(32, 127)) + (
             "".join(chr(c) for c in range(160, 256)) if latin1 else "")
@@ -34,8 +37,15 @@ class Font:
                 self.glyphs[ch] = (adv, 0, 0, b"", 0, 0)
                 continue
             w, h = box[2] - box[0], box[3] - box[1]
-            im = Image.new("L", (w, h), 0)
-            ImageDraw.Draw(im).text((-box[0], -box[1]), ch, font=f, fill=255, anchor="ls")
+            if ss == 1:
+                im = Image.new("L", (w, h), 0)
+                ImageDraw.Draw(im).text((-box[0], -box[1]), ch, font=f, fill=255, anchor="ls")
+            else:
+                big_box = fb.getbbox(ch, anchor="ls")
+                wb, hb = big_box[2] - big_box[0], big_box[3] - big_box[1]
+                big = Image.new("L", (wb, hb), 0)
+                ImageDraw.Draw(big).text((-big_box[0], -big_box[1]), ch, font=fb, fill=255, anchor="ls")
+                im = big.resize((w, h), Image.Resampling.LANCZOS)
             a = bytes((v * 15 + 127) // 255 for v in im.getdata())
             self.glyphs[ch] = (adv, box[0], box[1], a, w, h)
         if tabular:

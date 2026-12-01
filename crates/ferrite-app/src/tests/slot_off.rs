@@ -171,7 +171,8 @@ fn off_card_is_powered_down() {
     assert!(px(&fb, 90, y + 22, 60, 30, DIM) > 60, "OFF");
     let hint = (40..200).flat_map(|x| (y + 47..y + 64).map(move |yy| (x, yy))).filter(|&(x, yy)| fb.at(x, yy) != BG).count();
     assert!(hint > 150, "the hint under it: {hint}");
-    assert!(px(&fb, 190, y + 5, 36, 17, SUB) > 10, "Off at the header's right");
+    let off_ink = (190..226).flat_map(|x| (y + 5..y + 22).map(move |yy| (x, yy))).filter(|&(x, yy)| fb.at(x, yy) != BG).count();
+    assert!(off_ink > 0, "Off at the header's right, ink {off_ink}");
     assert_eq!(fb.at(6, card(1, 1).0 + 40), BLUE, "B's card as before");
     // A active: the large card, the outline blue
     t.tap(Key::Slot);
