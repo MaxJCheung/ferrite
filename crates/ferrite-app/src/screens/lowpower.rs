@@ -197,10 +197,11 @@ pub(crate) fn render(app: &mut App, lcd: &mut impl Panel, cx: &Cx<impl ChannelSt
     // The bottom band: home's own hints in black on amber, PTT Talk in the middle (Alex, Oct 21, 2026: the one VFO
     // is for talking; OK still opens the quick menu), a hint-bar toast covering it while it shows.
     let home = app.screen.hints(app);
-    let hints = match home.as_slice() {
+    let hints = (match home.as_slice() {
         [first, _, last] => Hints::new(&[*first, ("PTT", "Talk"), *last]),
         _ => home,
-    };
+    })
+    .localized();
     let toast = app.toast_shown();
     let line = app.dirty(R_LINE, Mix::new().any(&hints.as_slice()).h(&toast).get());
     if line {

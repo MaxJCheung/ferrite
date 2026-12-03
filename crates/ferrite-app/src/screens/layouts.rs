@@ -146,7 +146,9 @@ pub fn single(app: &mut App, lcd: &mut impl Panel, cx: &Cx<impl ChannelStore>) {
     for (i, l) in LABELS.iter().enumerate() {
         let (x, y) = (8 + (i as i32 % 3) * 76, 96 + (i as i32 / 3) * 36);
         if !bcast && app.dirty(3 + i, Mix::new().h(&v[i]).get()) {
-            w::field(lcd, x, 74, y, y + 16, y + 12, l.as_bytes(), const { &w::st(&UI_12, SUB, BG, Align::Left) });
+            let z = crate::t_runtime(l);
+            let f = if z.as_bytes().iter().any(|&b| b >= 0x80) { &UI_12_ZH } else { &UI_12 };
+            w::field(lcd, x, 74, y, y + 16, y + 12, z.as_bytes(), &w::st(f, SUB, BG, Align::Left));
             w::field(lcd, x, 74, y + 16, y + 34, y + 30, v[i].as_bytes(), const { &w::st(&UI_12B, TEXT, BG, Align::Left) });
         }
     }

@@ -99,7 +99,7 @@ fn single_broadcast() {
     t.shows("No RDS");
     t.app.set_vfo(a, mhz(146) + 52_000); // out of the band: the settings come back
     t.wait(100);
-    t.shows("Squelch");
+    t.shows(crate::t_runtime("Squelch"));
 }
 
 /// HOME-3, HOME-4.1: watch + activity: a scanning card shows its hits and last hit; a channel card its name and

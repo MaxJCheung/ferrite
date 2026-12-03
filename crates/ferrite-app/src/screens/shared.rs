@@ -63,6 +63,16 @@ impl Hints {
     pub fn as_slice(&self) -> &[(&'static str, &'static str)] {
         &self.items[..self.n as usize]
     }
+
+    /// The hint bar as shown on the LCD: the key stays as-is, the label is localized. [`Self::as_slice`] keeps the
+    /// English wording, so the link readback and terminal stay untouched.
+    pub fn localized(self) -> Self {
+        let mut h = self;
+        for i in 0..(self.n as usize) {
+            h.items[i].1 = crate::t_runtime(h.items[i].1);
+        }
+        h
+    }
 }
 
 pub(crate) const ARROWS_LR: &str = "\x1b\x1a";
@@ -378,7 +388,7 @@ impl App {
         if self.lpm_home() {
             return; // PWR-24.7: Low Power Mode's home draws its own band
         }
-        let h = self.screen.hints(self);
+        let h = self.screen.hints(self).localized();
         if self.dirty(R_HINT, Mix::new().h(&0u8).any(&h.as_slice()).get()) {
             w::hint_bar(lcd, h.as_slice());
         }

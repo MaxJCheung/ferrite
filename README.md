@@ -1,3 +1,22 @@
+# ferrite-ch
+
+本仓库是 [FerriteFW/ferrite](https://github.com/FerriteFW/ferrite) 的派生仓库（fork），仓库名 ferrite-ch。
+
+**改动范围**
+
+- 只新增了**界面中文化**：译文集中在 crates/ferrite-app/locales/zh-CN.tsv，并在 LCD 渲染层套用；菜单、设置项、状态词、底部按键提示等显示文本成中文。
+- 除此之外**未改动任何逻辑**：链路协议、射频行为、数据格式、业务代码均与上游一致；底层协议与电缆终端仍保持英文。
+
+**版权与许可证**
+
+- 上游 Ferrite 代码版权归 **Alex Harvey（https://ferritefw.dev）**所有，采用 [PolyForm Noncommercial License 1.0.0](LICENSE.md)。
+- 本 fork **沿用同一许可证**，未做任何许可变更；商业使用需向原作者另行取得授权。第三方代码与字体许可见 [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md)。
+- 按上游 [TRADEMARKS.md](TRADEMARKS.md)，修改过的构建不使用 Ferrite/Ferrite Console 商标名，故仓库命名 ferrite-ch。
+
+---
+
+<!-- 以下为上游 Ferrite 原始 README -->
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo/ferrite-lockup-dark.svg">
